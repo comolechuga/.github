@@ -24,17 +24,21 @@ AI assistant, safely.
 
 ## What this demonstrates
 
-| Capability | Website | ChatGPT | Access |
+| Capability | Website | ChatGPT | API docs (`/docs`) |
 |---|---|---|---|
-| Search prices | ✓ | ✓ | Public |
-| List my orders | ✓ | ✓ | Signed in, `orders:read` |
-| Create an order | ✓ | ✓ | Signed in, `orders:write` |
+| Search prices | Public | Signed in | Public |
+| List my orders | `orders:read` | Signed in | `orders:read` |
+| Create an order | `orders:write` | Signed in | `orders:write` |
 
 - **One API for every channel.** The website and the ChatGPT app call the same
   API, which validates OAuth tokens and enforces scopes and ownership itself.
   No client is trusted to filter data.
-- **Incremental sign-in in ChatGPT.** Public tools work immediately, and
-  ChatGPT asks the user to link the account only when a tool needs it.
+- **Standard sign-in in ChatGPT.** The MCP server requires an OAuth token for
+  everything, with the MCP specification's challenges, so ChatGPT and any
+  other MCP client sign in the same way. Searches from ChatGPT are recorded
+  per user.
+- **Try the API from its docs.** The generated Swagger UI signs in with the
+  same accounts and calls the real API.
 - **No token passthrough.** The MCP server exchanges the user's ChatGPT token
   for an API token through Auth0 On-Behalf-Of token exchange. The API can
   tell who acted and through which channel (`act` claim).
@@ -60,8 +64,8 @@ ChatGPT ══ mTLS ══▶ mcp.comolechuga.cl/mcp ── token for the MCP �
 ```
 
 Google Cloud: global load balancers, Cloud Run, Cloud Storage with CDN,
-Firestore, Certificate Manager. Identity: Auth0. The API is Python
-(FastAPI); the website and the MCP server are TypeScript.
+Firestore, Certificate Manager. Identity: Auth0. The API (FastAPI) and the
+MCP server (FastMCP) are Python; the website is TypeScript (React).
 
 ## Repositories
 
@@ -70,7 +74,7 @@ Firestore, Certificate Manager. Identity: Auth0. The API is Python
 | [platform](https://github.com/comolechuga/platform) | Shared infrastructure: GCP base, CI identities, load balancers, DNS, Auth0 tenant. Also the contracts and design documents |
 | [api](https://github.com/comolechuga/api) | Prices and orders API (FastAPI, Auth0 resource server) |
 | [web](https://github.com/comolechuga/web) | Website at comolechuga.cl (React SPA) |
-| [mcp](https://github.com/comolechuga/mcp) | MCP server for ChatGPT |
+| [mcp](https://github.com/comolechuga/mcp) | MCP server for ChatGPT (FastMCP) |
 
 ## Read next
 
@@ -81,7 +85,7 @@ Firestore, Certificate Manager. Identity: Auth0. The API is Python
 3. [Verification](https://github.com/comolechuga/platform/blob/main/docs/verification.md):
    what was tested in production, with evidence, and what was not.
 4. [Authentication in the MCP server](https://github.com/comolechuga/mcp/blob/main/docs/authentication.md):
-   ChatGPT compared with the MCP specification, challenge modes and OBO.
+   sign-in for the whole server and the On-Behalf-Of exchange.
 
 ## Try it
 
