@@ -65,7 +65,7 @@ ChatGPT ══ mTLS ══▶ mcp.comolechuga.cl/mcp ── token for the MCP �
 
 Google Cloud: global load balancers, Cloud Run, Cloud Storage with CDN,
 Firestore, Certificate Manager. Identity: Auth0. The API (FastAPI) and the
-MCP server (FastMCP) are Python; the website is TypeScript (React).
+MCP server (FastMCP) are Python; the website is TypeScript (Svelte).
 
 ## Repositories
 
@@ -73,7 +73,7 @@ MCP server (FastMCP) are Python; the website is TypeScript (React).
 |---|---|
 | [platform](https://github.com/comolechuga/platform) | Shared infrastructure: GCP base, CI identities, load balancers, DNS, Auth0 tenant. Also the contracts and design documents |
 | [api](https://github.com/comolechuga/api) | Prices and orders API (FastAPI, Auth0 resource server) |
-| [web](https://github.com/comolechuga/web) | Website at comolechuga.cl (React SPA) |
+| [web](https://github.com/comolechuga/web) | Website at comolechuga.cl (Svelte SPA) |
 | [mcp](https://github.com/comolechuga/mcp) | MCP server for ChatGPT (FastMCP) |
 
 ## Read next
