@@ -78,6 +78,9 @@ MCP server (FastMCP) are Python; the website is TypeScript (Svelte).
 
 ## Read next
 
+0. [Architecture presentation](https://comolechuga.github.io/platform/)
+   ([PDF](https://comolechuga.github.io/platform/comolechuga-architecture.pdf)):
+   a 20-minute technical overview.
 1. [Contracts](https://github.com/comolechuga/platform/blob/main/docs/contracts.md):
    the architecture, who owns what, the API and MCP contracts, CI and the Auth0 model.
 2. [Design decisions](https://github.com/comolechuga/platform/blob/main/docs/decisions.md):
