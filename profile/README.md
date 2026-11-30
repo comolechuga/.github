@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/comolechuga/web/main/public/logo-128.png" alt="comolechuga logo" width="96">
+  <img src="https://raw.githubusercontent.com/comolechuga/web/main/static/logo-128.png" alt="comolechuga logo" width="96">
 </p>
 
 # comolechuga
 
 **comolechuga** is a small lettuce shop. You can:
 
-- **search lettuce prices** by city and variety, without an account;
+- **search lettuce prices** by city and variety (on the website, without an account);
 - **sign in** with Google or email and password;
 - **place delivery orders** and see the quote (price × quantity + shipping)
   before confirming;
